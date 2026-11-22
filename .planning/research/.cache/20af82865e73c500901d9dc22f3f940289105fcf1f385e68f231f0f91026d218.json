@@ -1,0 +1,1 @@
+{"content":"Official expo-sqlite docs list ~58.0.18. It persists across app restarts and exposes localStorage install for Supabase, plus key-value storage. Do not cache sensitive card inventory or coordinates without an explicit retention model.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-11-22T02:48:09.057Z","ttl":86400000,"kind":"docs"}
