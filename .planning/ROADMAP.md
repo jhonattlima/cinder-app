@@ -31,7 +31,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Outro jogador não consegue consultar diretamente perfil privado, e-mail, localização, listas ou outros dados fora de uma autorização de match válida; o app não rastreia em segundo plano nem mostra coordenadas ou distância exata.
   4. O ambiente de teste persiste os perfis, localizações, listas, imports, matches, mensagens, controles de segurança, negociações, avaliações e eventos necessários ao fluxo do piloto.
   5. O repositório e a CI usam somente dados fictícios, não expõem segredos ou dados pessoais e verificam tipos e regras centrais.
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Tracer de identidade Android, sessão segura e configuração privada.
+- [ ] 01-02-PLAN.md — Modelo completo do piloto, PostGIS privado, grants e RLS adversarial.
+- [ ] 01-03-PLAN.md — Onboarding/configurações Android com OAuth, alias e localização em primeiro plano opcional.
+- [ ] 01-04-PLAN.md — CI, testes de privacidade, tipos gerados e proteção contra dados/segredos reais.
 **UI hint**: yes
 
 ### Phase 2: Catálogo e Listas Privadas
