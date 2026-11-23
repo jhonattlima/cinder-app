@@ -7,17 +7,17 @@
 
 ### Foundation and Privacy
 
-- [ ] **FOUND-01**: O projeto Android usa TypeScript, React Native, Expo e Expo Router, com ambientes de desenvolvimento e piloto separados.
+- [x] **FOUND-01**: O projeto Android usa TypeScript, React Native, Expo e Expo Router, com ambientes de desenvolvimento e piloto separados.
 - [ ] **FOUND-02**: O banco persiste perfis, localizações privadas, listas, itens, imports, matches, mensagens, bloqueios, denúncias, confirmações, avaliações e eventos de notificação.
 - [ ] **FOUND-03**: RLS e operações de servidor impedem que um jogador consulte diretamente listas, e-mail, localização ou dados de outro jogador fora de um match autorizado.
 - [ ] **FOUND-04**: O repositório contém somente dados fictícios, não contém segredos nem dados pessoais, e possui CI para tipos e testes centrais.
 
 ### Identity and Discovery Settings
 
-- [ ] **AUTH-01**: Um jogador entra no piloto Android com Google via Supabase Auth e mantém uma sessão segura no aparelho.
-- [ ] **AUTH-02**: Um jogador cria ou atualiza um perfil com apelido, sem expor seu e-mail a outros jogadores.
-- [ ] **GEO-01**: Um jogador define um ponto aproximado privado e um raio máximo de descoberta; a localização atual pode apenas ajudar a preencher esse ponto.
-- [ ] **GEO-02**: O app não rastreia localização em segundo plano, não exibe distância exata nem coordenadas a outros jogadores.
+- [x] **AUTH-01**: Um jogador entra no piloto Android com Google via Supabase Auth e mantém uma sessão segura no aparelho.
+- [x] **AUTH-02**: Um jogador cria ou atualiza um perfil com apelido, sem expor seu e-mail a outros jogadores.
+- [x] **GEO-01**: Um jogador define um ponto aproximado privado e um raio máximo de descoberta; a localização atual pode apenas ajudar a preencher esse ponto.
+- [x] **GEO-02**: O app não rastreia localização em segundo plano, não exibe distância exata nem coordenadas a outros jogadores.
 
 ### Catalog and Private Lists
 
@@ -84,14 +84,14 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
 | FOUND-02 | Phase 1 | Pending |
 | FOUND-03 | Phase 1 | Pending |
 | FOUND-04 | Phase 1 | Pending |
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| GEO-01 | Phase 1 | Pending |
-| GEO-02 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| GEO-01 | Phase 1 | Complete |
+| GEO-02 | Phase 1 | Complete |
 | CAT-01 | Phase 2 | Pending |
 | LIST-01 | Phase 2 | Pending |
 | IMP-01 | Phase 2 | Pending |
