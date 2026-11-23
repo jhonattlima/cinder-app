@@ -1,5 +1,5 @@
 begin;
-select plan(17);
+select plan(26);
 
 -- These UUIDs and aliases are intentionally fictional. Keep the private-data
 -- assertions behavioral: no test query returns a point, radius, email, or distance.
@@ -102,6 +102,83 @@ select throws_ok(
   '42501',
   'permission denied for schema private',
   'anonymous caller cannot read private profile state'
+);
+
+-- A future match read is a participant-only, narrow projection. Insert its
+-- synthetic fixture as the migration owner, then exercise the public contract
+-- as each potential caller rather than relying on policy metadata alone.
+reset role;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
+select lives_ok(
+  $$select * from public.set_my_profile('Participant Fixture')$$,
+  'second participant can set their own safe profile projection'
+);
+
+reset role;
+insert into private.match_opportunities (
+  id, participant_low_id, participant_high_id, lifecycle
+) values (
+  '20000000-0000-0000-0000-000000000001',
+  '10000000-0000-0000-0000-000000000001',
+  '10000000-0000-0000-0000-000000000003',
+  'open'
+);
+
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', true);
+select is(
+  (select count(*) from public.get_my_match_opportunities()),
+  1::bigint,
+  'first participant receives only their open opportunity'
+);
+select is(
+  (select other_alias from public.get_my_match_opportunities()),
+  'Participant Fixture',
+  'first participant receives the counterpart alias only'
+);
+select is(
+  (select array_agg(key order by key)
+   from public.get_my_match_opportunities() as opportunity
+   cross join lateral jsonb_each(to_jsonb(opportunity))),
+  array['created_at', 'lifecycle', 'match_id', 'other_alias']::text[],
+  'opportunity projection contains only approved narrow columns'
+);
+
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
+select is(
+  (select count(*) from public.get_my_match_opportunities()),
+  1::bigint,
+  'second participant receives only their open opportunity'
+);
+select is(
+  (select other_alias from public.get_my_match_opportunities()),
+  'Owner Fixture',
+  'second participant receives the counterpart alias only'
+);
+
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000002', true);
+select is(
+  (select count(*) from public.get_my_match_opportunities()),
+  0::bigint,
+  'outsider receives no participant opportunity data'
+);
+select throws_ok(
+  $$select id from private.match_opportunities$$,
+  '42501',
+  'permission denied for schema private',
+  'outsider cannot read unrelated match state directly'
+);
+
+set local role anon;
+select set_config('request.jwt.claim.role', 'anon', true);
+select set_config('request.jwt.claim.sub', '', true);
+select throws_ok(
+  $$select * from public.get_my_match_opportunities()$$,
+  '42501',
+  'permission denied for function get_my_match_opportunities',
+  'anonymous caller cannot execute the participant projection'
 );
 
 select * from finish();
