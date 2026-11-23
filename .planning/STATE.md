@@ -4,15 +4,15 @@ current_phase: 1
 current_phase_name: Fundação Privada e Identidade Android
 current_plan: 3
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-11-23T03:10:46.064Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-11-23T03:23:41.984Z"
 last_activity: 2026-11-23
 last_activity_desc: Roadmap MVP criado com cobertura integral dos requisitos v1.
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-21)
 ## Current Position
 
 Phase: 1 of 5 (Fundação Privada e Identidade Android)
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 4
 Status: Ready to execute
 Last activity: 2026-11-23 — Plano 01-01 concluído; o próximo é 01-02.
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01-funda-o-privada-e-identidade-android P01 | 35min | 3 tasks | 25 files |
+| Phase 01 P02 | 22min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - Phase 3: Matching bilateral persistido é a primeira prova técnica de valor.
 - [Phase 01-funda-o-privada-e-identidade-android]: Private PostGIS discovery data is only mutated through owner-derived RPCs with non-sensitive return contracts.
 - [Phase 01-funda-o-privada-e-identidade-android]: OAuth browser returns require exact custom-scheme callback validation.
+- [Phase 01]: Keep pilot data and raw geography in private; expose only owner-derived public RPCs.
+- [Phase 01]: Generate database types from the public schema only.
 
 ### Pending Todos
 
@@ -94,6 +97,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-23T03:10:22.980Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-11-23T03:23:41.955Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
