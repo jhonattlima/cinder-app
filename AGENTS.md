@@ -1,5 +1,9 @@
 <!-- GSD:project-start source:PROJECT.md -->
 
+## Autonomous Continuation
+
+Read `.planning/AUTONOMY-PROTOCOL.md`. Do not stop after a plan, verification finding, or reversible technical checkpoint; continue the GSD chain on the active agent branch until a human-only blocker occurs.
+
 ## Project
 
 **C-Inder**
