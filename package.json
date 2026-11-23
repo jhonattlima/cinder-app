@@ -14,8 +14,10 @@
     "supabase:reset": "supabase db reset",
     "supabase:types": "supabase gen types typescript --local --schema public > src/types/database.types.ts",
     "check:generated-types": "node scripts/ci/check-generated-types.mjs",
+    "check:repo-safety": "node scripts/ci/check-repository-safety.mjs",
+    "check:public-contract": "node scripts/ci/check-public-contract.mjs",
     "ci:database": "npm run supabase:reset && npm run test:db && npm run test:e2e:identity",
-    "ci": "npm run supabase:start && npm run ci:database && npm run typecheck && npm run test:unit && npm run check:generated-types",
+    "ci": "npm run supabase:start && npm run ci:database && npm run typecheck && npm run test:unit && npm run check:generated-types && npm run check:repo-safety && npm run check:public-contract",
     "android:dev": "expo run:android"
   },
   "keywords": [],
