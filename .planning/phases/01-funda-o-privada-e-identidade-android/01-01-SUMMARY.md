@@ -99,7 +99,7 @@ coverage:
 **1. [Rule 1 - Security] Removed local Supabase runtime artifacts before commit**
 - **Found during:** Task 1
 - **Issue:** The local CLI generated temporary files, including a runtime environment file, under `supabase/.temp`.
-- **Fix:** Removed them from the task commit and ignored Supabase runtime directories and local environment files.
+- **Fix:** Removed them from the task commit and ignored Supabase runtime directories, local environment files, and generated planning runtime state.
 - **Files modified:** `.gitignore`
 - **Verification:** `git status --short` is clean and no runtime artifact is tracked.
 - **Committed in:** `23b8843`
