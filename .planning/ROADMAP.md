@@ -21,7 +21,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Fundação Privada e Identidade Android
-**Goal**: Como jogador Android, quero entrar com Google e configurar meu apelido, ponto aproximado privado e raio de descoberta para participar do piloto sem expor meus dados a outros jogadores.
+**Goal**: As an Android player, I want to sign in with Google and configure my nickname, approximate private point, and discovery radius, so that I can join the pilot without exposing my data to other players.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: FOUND-01, FOUND-02, FOUND-03, FOUND-04, AUTH-01, AUTH-02, GEO-01, GEO-02
