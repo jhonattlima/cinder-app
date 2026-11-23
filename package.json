@@ -10,9 +10,12 @@
     "test:e2e:identity": "node scripts/e2e/identity-tracer.mjs",
     "test:db": "supabase test db",
     "typecheck": "tsc --noEmit",
-    "supabase:start": "supabase start",
+    "supabase:start": "supabase start > /dev/null",
     "supabase:reset": "supabase db reset",
     "supabase:types": "supabase gen types typescript --local --schema public > src/types/database.types.ts",
+    "check:generated-types": "node scripts/ci/check-generated-types.mjs",
+    "ci:database": "npm run supabase:reset && npm run test:db && npm run test:e2e:identity",
+    "ci": "npm run supabase:start && npm run ci:database && npm run typecheck && npm run test:unit && npm run check:generated-types",
     "android:dev": "expo run:android"
   },
   "keywords": [],
