@@ -1,4 +1,11 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
+
+vi.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 },
+  hasServicesEnabledAsync: vi.fn(),
+  requestForegroundPermissionsAsync: vi.fn(),
+  getCurrentPositionAsync: vi.fn(),
+}));
 
 import { toApproximatePoint } from './foreground-location';
 

@@ -9,6 +9,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'cinder-app',
   scheme: isPilot ? 'cinder-pilot' : 'cinder-dev',
   android: { package: isPilot ? 'br.com.cinder.pilot' : 'br.com.cinder.dev' },
-  plugins: ['expo-router', 'expo-secure-store', 'expo-web-browser'],
+  plugins: ['expo-router', 'expo-secure-store', 'expo-web-browser', 'expo-location'],
   experiments: { typedRoutes: true },
 });

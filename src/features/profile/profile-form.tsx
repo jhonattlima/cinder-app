@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Text, TextInput, View } from 'react-native';
 
 import { saveMyDiscovery } from './discovery-api';
+import { requestOneTimeApproximatePoint } from '../location/foreground-location';
 
 export type ProfileFields = {
   alias: string;
@@ -24,14 +25,13 @@ export function validateProfileFields(fields: ProfileFields): Record<string, str
 
 type ProfileFormProps = {
   onSaved?: () => void;
-  onLocationAssist?: () => void;
-  locationMessage?: string | null;
 };
 
-export function ProfileForm({ onSaved, onLocationAssist, locationMessage }: ProfileFormProps) {
+export function ProfileForm({ onSaved }: ProfileFormProps) {
   const [fields, setFields] = useState<ProfileFields>({ alias: '', latitude: '', longitude: '', radiusMeters: '5000' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
+  const [locationMessage, setLocationMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const setField = (key: keyof ProfileFields, value: string) => setFields((current) => ({ ...current, [key]: value }));
 
@@ -56,6 +56,17 @@ export function ProfileForm({ onSaved, onLocationAssist, locationMessage }: Prof
     }
   }
 
+  async function useLocationAssist() {
+    setLocationMessage(null);
+    const result = await requestOneTimeApproximatePoint();
+    if (!result.ok) {
+      setLocationMessage(result.message);
+      return;
+    }
+    setFields((current) => ({ ...current, latitude: String(result.point.latitude), longitude: String(result.point.longitude) }));
+    setLocationMessage('Usamos uma aproximação para preencher o formulário. Revise ou altere o ponto antes de salvar.');
+  }
+
   return <View style={{ gap: 10 }}>
     <Text>Informe um ponto aproximado manualmente. Sua coordenada e raio nunca são exibidos a outros jogadores.</Text>
     <TextInput accessibilityLabel="Apelido" placeholder="Apelido" value={fields.alias} onChangeText={(value) => setField('alias', value)} />
@@ -65,7 +76,8 @@ export function ProfileForm({ onSaved, onLocationAssist, locationMessage }: Prof
     {errors.point && <Text>{errors.point}</Text>}
     <TextInput accessibilityLabel="Raio em metros" placeholder="Raio em metros" inputMode="numeric" value={fields.radiusMeters} onChangeText={(value) => setField('radiusMeters', value)} />
     {errors.radiusMeters && <Text>{errors.radiusMeters}</Text>}
-    {onLocationAssist && <Button title="Usar minha localização aproximada" onPress={onLocationAssist} />}
+    <Text>Se você quiser, podemos pedir a localização somente agora para sugerir um ponto aproximado. Não rastreamos sua localização.</Text>
+    <Button title="Usar minha localização aproximada" onPress={() => void useLocationAssist()} />
     {locationMessage && <Text>{locationMessage}</Text>}
     <Button title={saving ? 'Salvando…' : 'Salvar preferências'} disabled={saving} onPress={save} />
     {message && <Text>{message}</Text>}
