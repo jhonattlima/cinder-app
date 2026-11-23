@@ -8,6 +8,18 @@ WebBrowser.maybeCompleteAuthSession();
 
 export type OAuthResult = { ok: true } | { ok: false; message: string };
 
+export function oauthTokensFromRedirect(returnedUrl: string): { accessToken: string; refreshToken: string } | null {
+  try {
+    const returned = new URL(returnedUrl);
+    const params = new URLSearchParams(returned.hash.startsWith('#') ? returned.hash.slice(1) : returned.search);
+    const accessToken = params.get('access_token');
+    const refreshToken = params.get('refresh_token');
+    return accessToken && refreshToken ? { accessToken, refreshToken } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function signInWithGoogle(): Promise<OAuthResult> {
   if (!supabase) return { ok: false, message: 'Configure as chaves públicas do Supabase para entrar.' };
   const redirectTo = Linking.createURL('google-auth');
@@ -21,10 +33,8 @@ export async function signInWithGoogle(): Promise<OAuthResult> {
   if (result.type !== 'success' || !isExpectedOAuthRedirect(result.url, redirectTo)) {
     return { ok: false, message: 'O login foi cancelado ou retornou para um endereço inválido.' };
   }
-  const returned = new URL(result.url);
-  const accessToken = returned.searchParams.get('access_token');
-  const refreshToken = returned.searchParams.get('refresh_token');
-  if (!accessToken || !refreshToken) return { ok: false, message: 'O retorno do login não contém uma sessão válida.' };
-  const { error: sessionError } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+  const tokens = oauthTokensFromRedirect(result.url);
+  if (!tokens) return { ok: false, message: 'O retorno do login não contém uma sessão válida.' };
+  const { error: sessionError } = await supabase.auth.setSession({ access_token: tokens.accessToken, refresh_token: tokens.refreshToken });
   return sessionError ? { ok: false, message: 'Não foi possível restaurar sua sessão.' } : { ok: true };
 }
