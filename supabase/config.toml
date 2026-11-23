@@ -1,0 +1,13 @@
+project_id = "cinder-app"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+
+[auth]
+enabled = true
+site_url = "cinder-dev://google-auth"
+additional_redirect_urls = ["cinder-dev://google-auth", "cinder-pilot://google-auth"]
+enable_signup = true

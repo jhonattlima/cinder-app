@@ -1,16 +1,14 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
+import { expect, test } from 'vitest';
 
-import { validateDiscoveryInput } from '../src/features/profile/discovery-api.ts';
+import { validateDiscoveryInput } from '../src/features/profile/discovery-validation';
 
 test('accepts an alias and an approximate point inside the discovery boundary', () => {
-  assert.deepEqual(
+  expect(
     validateDiscoveryInput({
       alias: 'Naya',
       latitude: -23.5505,
       longitude: -46.6333,
       radiusMeters: 5_000,
     }),
-    { ok: true },
-  );
+  ).toEqual({ ok: true });
 });
