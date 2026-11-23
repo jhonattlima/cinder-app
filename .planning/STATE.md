@@ -4,15 +4,15 @@ current_phase: 1
 current_phase_name: Fundação Privada e Identidade Android
 current_plan: 4
 status: verifying
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-11-23T04:06:29.154Z"
+stopped_at: Completed 01-05-PLAN.md
+last_updated: "2026-11-23T12:25:53.849Z"
 last_activity: 2026-11-23
 last_activity_desc: Roadmap MVP criado com cobertura integral dos requisitos v1.
 progress:
   total_phases: 5
   completed_phases: 0
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 5
+  completed_plans: 5
   percent: 0
 ---
 
@@ -61,6 +61,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P02 | 22min | 3 tasks | 7 files |
 | Phase 01 P03 | 8min | 3 tasks | 14 files |
 | Phase 01 P04 | 64min | 3 tasks | 8 files |
+| Phase 01-funda-o-privada-e-identidade-android P05 | 13min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Foreground location is explicit, one-time, rounded before form state, and always has a manual fallback.
 - [Phase 01]: CI runs all Phase-1 verification against a local credential-free Supabase stack.
 - [Phase 01]: Client-visible database returns are enforced through an explicit public RPC allow-list.
+- [Phase 01-funda-o-privada-e-identidade-android]: Authorization evidence impersonates database roles and JWT subjects instead of relying on grants or policy metadata.
+- [Phase 01-funda-o-privada-e-identidade-android]: The match projection test asserts its four safe fields without querying coordinates, radius, e-mail, exact distance, or lists.
 
 ### Pending Todos
 
@@ -103,6 +106,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-23T04:06:29.123Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-11-23T12:25:53.812Z
+Stopped at: Completed 01-05-PLAN.md
 Resume file: None
