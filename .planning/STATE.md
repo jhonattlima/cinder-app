@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Fundação Privada e Identidade Android
 current_plan: 4
-status: executing
-stopped_at: Completed 01-03-PLAN.md
-last_updated: "2026-11-23T03:33:18.950Z"
+status: verifying
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-11-23T04:06:29.154Z"
 last_activity: 2026-11-23
 last_activity_desc: Roadmap MVP criado com cobertura integral dos requisitos v1.
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-11-21)
 Phase: 1 of 5 (Fundação Privada e Identidade Android)
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-11-23 — Plano 01-01 concluído; o próximo é 01-02.
 
 Progress: [░░░░░░░░░░] 0%
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-funda-o-privada-e-identidade-android P01 | 35min | 3 tasks | 25 files |
 | Phase 01 P02 | 22min | 3 tasks | 7 files |
 | Phase 01 P03 | 8min | 3 tasks | 14 files |
+| Phase 01 P04 | 64min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Generate database types from the public schema only.
 - [Phase 01]: Private route access follows the restored Supabase session, not optimistic screen-local state.
 - [Phase 01]: Foreground location is explicit, one-time, rounded before form state, and always has a manual fallback.
+- [Phase 01]: CI runs all Phase-1 verification against a local credential-free Supabase stack.
+- [Phase 01]: Client-visible database returns are enforced through an explicit public RPC allow-list.
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-23T03:33:18.924Z
-Stopped at: Completed 01-03-PLAN.md
+Last session: 2026-11-23T04:06:29.123Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None
