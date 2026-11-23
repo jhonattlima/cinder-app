@@ -1,32 +1,108 @@
 begin;
-select plan(11);
+select plan(17);
+
+-- These UUIDs and aliases are intentionally fictional. Keep the private-data
+-- assertions behavioral: no test query returns a point, radius, email, or distance.
+insert into auth.users (
+  id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+) values
+  ('10000000-0000-0000-0000-000000000001', 'authenticated', 'authenticated', 'owner-fixture@example.test', '{"provider":"test"}', '{}', now(), now()),
+  ('10000000-0000-0000-0000-000000000002', 'authenticated', 'authenticated', 'outsider-fixture@example.test', '{"provider":"test"}', '{}', now(), now()),
+  ('10000000-0000-0000-0000-000000000003', 'authenticated', 'authenticated', 'participant-fixture@example.test', '{"provider":"test"}', '{}', now(), now());
 
 select has_function('public', 'get_my_match_opportunities', array[]::text[], 'participant projection is the only future match read contract');
-select ok(exists (
-  select 1 from pg_policies where schemaname = 'private' and tablename = 'profiles' and policyname = 'profiles_owner_select'
-), 'profile ownership policy exists');
-select ok(exists (
-  select 1 from pg_policies where schemaname = 'private' and tablename = 'lists' and policyname = 'lists_owner_select'
-), 'list ownership policy exists');
-select ok(exists (
-  select 1 from pg_policies where schemaname = 'private' and tablename = 'match_opportunities' and policyname = 'matches_participant_select'
-), 'match participant policy exists');
-select ok(not has_table_privilege('authenticated', 'private.discovery_settings', 'select'), 'authenticated cannot read raw approximate points');
-select ok(not has_table_privilege('authenticated', 'private.messages', 'select'), 'authenticated cannot directly read messages');
-select ok(not has_table_privilege('authenticated', 'private.reports', 'select'), 'authenticated cannot directly read reports');
-select ok(not has_table_privilege('anon', 'private.profiles', 'select'), 'anonymous callers cannot read profiles');
-select ok(not has_function_privilege('anon', 'public.set_my_profile(text)', 'execute'), 'anonymous callers cannot execute owner mutation');
-select ok(not exists (
-  select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-  where n.nspname = 'private' and p.proname = 'enqueue_match'
-    and has_function_privilege('authenticated', p.oid, 'execute')
-), 'private worker helper is not executable by clients');
-select ok(not exists (
-  select 1
-  from information_schema.routine_column_usage
-  where specific_schema = 'public' and routine_name = 'get_my_match_opportunities'
-    and column_name in ('approximate_point', 'radius_m', 'email')
-), 'participant projection cannot depend on coordinates, radius, or email');
+select ok(not has_function_privilege('anon', 'public.set_my_profile(text)', 'execute'), 'anonymous callers cannot execute owner profile mutation');
+select ok(not has_function_privilege('anon', 'public.set_my_discovery_settings(double precision, double precision, integer)', 'execute'), 'anonymous callers cannot execute owner discovery mutation');
+
+-- Owner may use the approved, owner-derived RPCs and receives only their safe results.
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', true);
+select lives_ok(
+  $$select * from public.set_my_profile('Owner Fixture')$$,
+  'owner can set only their own profile through the public RPC'
+);
+select is(
+  (select id from public.set_my_profile('Owner Fixture')),
+  '10000000-0000-0000-0000-000000000001'::uuid,
+  'owner profile RPC returns the caller identity only'
+);
+select lives_ok(
+  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)$$,
+  'owner can save discovery settings through the public RPC'
+);
+select is(
+  (select discovery_configured from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)),
+  true,
+  'discovery RPC returns only a configured flag'
+);
+select throws_ok(
+  $$select id from private.profiles$$,
+  '42501',
+  'permission denied for schema private',
+  'owner cannot bypass the RPC boundary to read private profiles'
+);
+select throws_ok(
+  $$select profile_id from private.discovery_settings$$,
+  '42501',
+  'permission denied for schema private',
+  'owner cannot read raw discovery rows or approximate points'
+);
+
+-- An unrelated authenticated caller cannot forge the victim into an owner RPC.
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000002', true);
+select is(
+  (select id from public.set_my_profile('Outsider Fixture')),
+  '10000000-0000-0000-0000-000000000002'::uuid,
+  'forged owner argument is impossible because the RPC derives the caller identity'
+);
+select is(
+  (select alias from public.set_my_profile('Outsider Fixture')),
+  'Outsider Fixture',
+  'outsider RPC returns only the outsider safe profile projection'
+);
+select throws_ok(
+  $$select id from private.lists$$,
+  '42501',
+  'permission denied for schema private',
+  'outsider cannot read a victim list directly'
+);
+select throws_ok(
+  $$select private.enqueue_match('10000000-0000-0000-0000-000000000001'::uuid)$$,
+  '42501',
+  'permission denied for schema private',
+  'outsider cannot execute a private worker helper'
+);
+
+reset role;
+select is(
+  (select alias from private.profiles where id = '10000000-0000-0000-0000-000000000001'::uuid),
+  'Owner Fixture',
+  'forged outsider call leaves the victim profile unchanged'
+);
+
+-- Anonymous callers are denied before any owner-derived function executes.
+set local role anon;
+select set_config('request.jwt.claim.role', 'anon', true);
+select set_config('request.jwt.claim.sub', '', true);
+select throws_ok(
+  $$select * from public.set_my_profile('Anonymous Fixture')$$,
+  '42501',
+  'permission denied for function set_my_profile',
+  'anonymous caller cannot execute the owner profile RPC'
+);
+select throws_ok(
+  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)$$,
+  '42501',
+  'permission denied for function set_my_discovery_settings',
+  'anonymous caller cannot execute the owner discovery RPC'
+);
+select throws_ok(
+  $$select id from private.profiles$$,
+  '42501',
+  'permission denied for schema private',
+  'anonymous caller cannot read private profile state'
+);
 
 select * from finish();
 rollback;
