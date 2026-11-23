@@ -2,6 +2,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
 import { supabase } from '../../lib/supabase';
+import { isExpectedOAuthRedirect } from './redirect-validation';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -17,7 +18,7 @@ export async function signInWithGoogle(): Promise<OAuthResult> {
   if (error || !data.url) return { ok: false, message: 'Não foi possível iniciar o login Google. Tente novamente.' };
 
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-  if (result.type !== 'success' || !result.url.startsWith(redirectTo)) {
+  if (result.type !== 'success' || !isExpectedOAuthRedirect(result.url, redirectTo)) {
     return { ok: false, message: 'O login foi cancelado ou retornou para um endereço inválido.' };
   }
   const returned = new URL(result.url);
