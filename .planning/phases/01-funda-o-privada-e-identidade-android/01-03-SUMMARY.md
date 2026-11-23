@@ -18,7 +18,7 @@ tech-stack:
   patterns: [session-derived route access, owner-only RPC form commands, one-time rounded foreground location]
 key-files:
   created: [src/features/auth/auth-state.tsx, src/features/auth/google-oauth.test.ts, src/features/profile/profile-form.tsx, src/features/profile/profile-form.test.ts, src/features/location/foreground-location.ts, src/features/location/foreground-location.test.ts, app/(app)/settings.tsx]
-  modified: [app/_layout.tsx, app/(auth)/sign-in.tsx, app/(app)/onboarding.tsx, src/features/auth/google-oauth.ts, src/features/profile/discovery-api.ts, app.config.ts, package.json, package-lock.json]
+  modified: [app/_layout.tsx, app/(app)/onboarding.tsx, src/features/auth/google-oauth.ts, src/features/profile/discovery-api.ts, app.config.ts, package.json, package-lock.json]
 key-decisions:
   - "Private route access is derived from the restored Supabase session, never from optimistic screen-local state."
   - "Location help requests foreground access only after an explicit explanation and rounds the one-time fix before form state."
