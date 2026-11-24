@@ -8,19 +8,19 @@ export function toApproximatePoint(latitude: number, longitude: number): Approxi
 
 export type LocationAssistResult = { ok: true; point: ApproximatePoint } | { ok: false; message: string };
 
-/** Requests foreground permission only after the user explicitly presses the assist control. */
+/** Requests foreground permission only after the user explicitly chooses to save. */
 export async function requestOneTimeApproximatePoint(): Promise<LocationAssistResult> {
   try {
     if (!(await Location.hasServicesEnabledAsync())) {
-      return { ok: false, message: 'Ative os serviços de localização ou informe um ponto aproximado manualmente.' };
+      return { ok: false, message: 'Ative a localização do aparelho e tente novamente.' };
     }
     const permission = await Location.requestForegroundPermissionsAsync();
     if (permission.status !== 'granted') {
-      return { ok: false, message: 'Localização não autorizada. Você pode informar um ponto aproximado manualmente.' };
+      return { ok: false, message: 'Permita o acesso à localização nas configurações do aparelho e tente novamente.' };
     }
     const fix = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
     return { ok: true, point: toApproximatePoint(fix.coords.latitude, fix.coords.longitude) };
   } catch {
-    return { ok: false, message: 'Não foi possível obter sua localização. Informe um ponto aproximado manualmente.' };
+    return { ok: false, message: 'Não foi possível obter sua localização. Verifique o aparelho e tente novamente.' };
   }
 }
