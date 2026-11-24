@@ -2,7 +2,8 @@ export function isExpectedOAuthRedirect(returnedUrl: string, redirectTo: string)
   try {
     const returned = new URL(returnedUrl);
     const expected = new URL(redirectTo);
-    return returned.protocol === expected.protocol && returned.hostname === expected.hostname && returned.pathname === expected.pathname;
+    const normalizePath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
+    return returned.protocol === expected.protocol && returned.hostname === expected.hostname && normalizePath(returned.pathname) === normalizePath(expected.pathname);
   } catch {
     return false;
   }
