@@ -11,6 +11,11 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
+            "get_my_onboarding_status":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "onboarding_complete": boolean
+            }[]
+                           },
             "get_my_match_opportunities":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"lifecycle": string,"match_id": string,"other_alias": string

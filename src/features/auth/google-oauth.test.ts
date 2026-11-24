@@ -8,7 +8,9 @@ import { routeForSession } from './auth-state';
 import { oauthTokensFromRedirect } from './google-oauth';
 
 test('keeps an authenticated player on a private route after session restoration', () => {
-  expect(routeForSession({} as never, '/(app)/settings')).toBe('/(app)/settings');
+  expect(routeForSession({} as never, '/(app)/settings', true)).toBe('/(app)/settings');
+  expect(routeForSession({} as never, '/(app)/onboarding', true)).toBe('/(app)/home');
+  expect(routeForSession({} as never, '/(app)/home', false)).toBe('/(app)/onboarding');
 });
 
 test('sends a player without a restored session to sign-in', () => {
