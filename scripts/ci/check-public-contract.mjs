@@ -24,7 +24,7 @@ function fail(message) {
   failures.push(message);
 }
 
-if (!/"public"\s*:\s*\{/.test(typeFile) || /"private"\s*:\s*\{/.test(typeFile)) {
+if (!/(?:"public"|\bpublic)\s*:\s*\{/.test(typeFile) || /(?:"private"|\bprivate)\s*:\s*\{/.test(typeFile)) {
   fail('generated types must expose exactly the public schema.');
 }
 if (!/Tables:\s*\{\s*\[_ in never\]: never\s*\}/s.test(typeFile) ||
@@ -36,25 +36,25 @@ const functionBlock = typeFile.match(/Functions:\s*\{([\s\S]*?)\n\s*}\s*\n\s*Enu
 if (!functionBlock) {
   fail('generated types must include the approved public RPC block.');
 } else {
-  const actualNames = [...functionBlock[1].matchAll(/"([a-z_]+)":\s*\{/g)].map((match) => match[1]).sort();
+  const actualNames = [...functionBlock[1].matchAll(/^\s*"?([a-z_]+)"?:\s*\{/gm)].map((match) => match[1]).sort();
   const expectedNames = [...approvedFunctions.keys()].sort();
   if (actualNames.join(',') !== expectedNames.join(',')) {
     fail('public RPC allow-list differs from the approved contract.');
   }
   for (const [name, fields] of approvedFunctions) {
-    const match = functionBlock[1].match(new RegExp(`"${name}":\\s*\\{[\\s\\S]*?Returns:\\s*\\{([\\s\\S]*?)\\}\\[\\]`, 'm'));
+    const match = functionBlock[1].match(new RegExp(`"?${name}"?:\\s*\\{[\\s\\S]*?Returns:\\s*\\{([\\s\\S]*?)\\}\\[\\]`, 'm'));
     if (!match) {
       fail(`approved RPC ${name} is missing a row return contract.`);
       continue;
     }
-    const actualFields = [...match[1].matchAll(/"([a-z_]+)"\s*:/g)].map((field) => field[1]).sort();
+    const actualFields = [...match[1].matchAll(/"?([a-z_]+)"?\s*:/g)].map((field) => field[1]).sort();
     if (actualFields.join(',') !== [...fields].sort().join(',')) {
       fail(`approved RPC ${name} return fields differ from its allow-list.`);
     }
   }
 }
 
-const returnedContracts = typeFile.replace(/Args:\s*\{[\s\S]*?\};\s*Returns:/g, 'Returns:');
+const returnedContracts = typeFile.replace(/Args:\s*\{[^}]*\}\s*;?\s*Returns:/g, 'Returns:');
 if (forbiddenContractTerms.test(returnedContracts)) {
   fail('client-visible return contract contains a privacy-sensitive field or private identifier.');
 }
