@@ -1,0 +1,21 @@
+begin;
+select plan(8);
+insert into auth.users (id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
+('30000000-0000-0000-0000-000000000001','authenticated','authenticated','settings-fixture@example.test','{}','{}',now(),now());
+select ok(not has_function_privilege('anon','public.get_my_settings()','execute'), 'anonymous cannot read settings');
+select ok(not has_function_privilege('anon','public.update_my_settings(text,integer)','execute'), 'anonymous cannot change settings');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','30000000-0000-0000-0000-000000000001',true);
+select * from public.set_my_profile('Fixture');
+select * from public.set_my_discovery_settings(-23.55,-46.63,5000);
+select is((select radius_km from public.get_my_settings()), 5, 'reads own range');
+select is((select radius_km from public.update_my_settings('Fixture',100)), 100, 'can update range while name is locked');
+select throws_ok($$select * from public.update_my_settings('Changed',5)$$,'P0001','alias change cooldown','name cannot change before 30 days');
+select throws_ok($$select * from public.set_my_profile('Changed')$$,'P0001','alias change cooldown','legacy name endpoint enforces cooldown');
+select throws_ok($$select * from public.update_my_settings('Fixture',3)$$,'22023','invalid radius','invalid slider step rejected');
+reset role;
+update private.profiles set alias_changed_at=now()-interval '31 days' where id='30000000-0000-0000-0000-000000000001';
+set local role authenticated;
+select is((select alias from public.update_my_settings('Changed',1)), 'Changed', 'name change succeeds after 30 days');
+select * from finish();
+rollback;

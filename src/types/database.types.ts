@@ -11,6 +11,16 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
+            "get_my_settings":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "alias": string, "radius_km": number, "alias_change_available_at": string | null
+            }[]
+                           },
+            "update_my_settings":
+{ Args: { "p_alias": string, "p_radius_km": number }; Returns: {
+              "alias": string, "radius_km": number, "alias_change_available_at": string | null
+            }[]
+                           },
             "get_my_onboarding_status":
 { Args: Record<PropertyKey, never>; Returns: {
               "onboarding_complete": boolean

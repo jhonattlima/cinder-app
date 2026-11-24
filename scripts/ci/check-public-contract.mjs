@@ -10,6 +10,8 @@ const migrationFiles = execFileSync('git', ['ls-files', 'supabase/migrations'], 
 }).trim().split('\n').filter(Boolean);
 
 const approvedFunctions = new Map([
+  ['get_my_settings', ['alias', 'radius_km', 'alias_change_available_at']],
+  ['update_my_settings', ['alias', 'radius_km', 'alias_change_available_at']],
   ['get_my_onboarding_status', ['onboarding_complete']],
   ['get_my_match_opportunities', ['match_id', 'other_alias', 'lifecycle', 'created_at']],
   ['set_my_discovery_settings', ['discovery_configured', 'profile_id']],

@@ -28,11 +28,11 @@ select is(
   'owner profile RPC returns the caller identity only'
 );
 select lives_ok(
-  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)$$,
+  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 5000)$$,
   'owner can save discovery settings through the public RPC'
 );
 select is(
-  (select discovery_configured from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)),
+  (select discovery_configured from public.set_my_discovery_settings(-23.5505, -46.6333, 5000)),
   true,
   'discovery RPC returns only a configured flag'
 );
@@ -92,7 +92,7 @@ select throws_ok(
   'anonymous caller cannot execute the owner profile RPC'
 );
 select throws_ok(
-  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 1200)$$,
+  $$select * from public.set_my_discovery_settings(-23.5505, -46.6333, 5000)$$,
   '42501',
   'permission denied for function set_my_discovery_settings',
   'anonymous caller cannot execute the owner discovery RPC'
