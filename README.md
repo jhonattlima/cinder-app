@@ -2,6 +2,27 @@
 
 Aplicativo Android para descobrir oportunidades locais de troca de Magic: The Gathering sem expor listas privadas, e-mail ou localização precisa.
 
+## Visão geral
+
+O C-Inder aproxima jogadores que possuem interesses complementares sem transformar coleções privadas em um catálogo público. O servidor calcula oportunidades permitidas e devolve apenas projeções mínimas, protegidas por Row Level Security, sem revelar listas completas ou coordenadas exatas.
+
+## Principais recursos
+
+- Autenticação Google com retorno seguro ao aplicativo Android.
+- Sessão persistida localmente por meio do SecureStore.
+- Onboarding com apelido e raio de descoberta configurável.
+- Localização opcional, limitada ao primeiro plano e com entrada manual alternativa.
+- Projeções de oportunidades sem exposição de inventários ou dados pessoais.
+- Políticas RLS, testes pgTAP e tracer autenticado contra Supabase local.
+- Variantes separadas para desenvolvimento e piloto.
+
+## Stack
+
+- React Native, Expo Router e TypeScript.
+- Supabase para autenticação, PostgreSQL, migrations e Row Level Security.
+- Vitest, pgTAP e scripts de verificação de privacidade.
+- Android nativo gerado pelo Expo para execução e validação em dispositivo.
+
 ## Desenvolvimento local
 
 Requer Node.js, Docker, Android Studio e um emulador/dispositivo Android para o fluxo nativo.
@@ -45,3 +66,18 @@ Depois de configurar dashboards próprios e não versionados, faça esta verific
 4. Inspecione permissões Android e telas: não pode haver pedido de localização em segundo plano, rastreamento contínuo, coordenadas, distância exata, e-mail, perfil/lista de outro jogador ou segredo exibido.
 
 Não registre capturas com dados pessoais no repositório. Consulte [a linha de base de dados](docs/privacy-data-baseline.md) antes de aprovar qualquer novo dado persistido ou contrato público.
+
+## Estrutura do repositório
+
+- `app/`: rotas, autenticação, onboarding e configurações do aplicativo.
+- `src/lib/`: configuração de ambiente e cliente Supabase.
+- `supabase/migrations/`: modelo de dados e políticas de autorização.
+- `supabase/tests/`: testes pgTAP das regras de banco.
+- `tests/`: testes unitários e contratos públicos.
+- `scripts/ci/`: gates de segurança, tipos gerados e privacidade.
+- `android/`: projeto Android nativo para builds locais.
+- `docs/`: decisões e linha de base de privacidade.
+
+## Segurança e dados locais
+
+Arquivos `.env`, variantes locais, keystores, certificados e chaves privadas são ignorados pelo Git. O `.env.example` contém apenas placeholders de configuração pública. Antes de qualquer commit, execute `npm run check:repo-safety` e confirme que não há dados pessoais, credenciais ou capturas reais no diff.
