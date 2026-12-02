@@ -8,7 +8,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: isPilot ? 'C-Inder Pilot' : 'C-Inder Dev',
   slug: 'cinder-app',
   scheme: isPilot ? 'cinder-pilot' : 'cinder-dev',
-  newArchEnabled: false,
   android: { package: isPilot ? 'br.com.cinder.pilot' : 'br.com.cinder.dev' },
   plugins: [
     'expo-router',
